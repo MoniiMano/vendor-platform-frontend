@@ -1,18 +1,99 @@
-/* src/index.css */
 @tailwind base;
 @tailwind components;
-@tailwind utilities;   
+@tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f4f1ea;
+    color: #141413;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+    background-color: #f4f1ea;
+    color: #141413;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 254, 251, 0.55) 0%, rgba(244, 241, 234, 0) 420px);
+    background-size: 24px 24px, 100% 100%;
+    background-position: 0 0, 0 0;
+  }
+
+  ::selection {
+    background-color: #d94e28;
+    color: #fffefb;
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-ivory transition-all duration-150 hover:bg-signal hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-signal/40 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-signal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-signal px-5 py-2.5 text-sm font-semibold text-ivory shadow-offsetSm transition-all duration-150 hover:bg-signal-hover hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-signal/40 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stoneLine bg-ivory px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-150 hover:border-ink hover:bg-stoneSoft/70 focus:outline-none focus:ring-2 focus:ring-ink/15 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-all duration-150 hover:bg-red-600 hover:border-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-400/30 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-stoneLine bg-ivory/90 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-graphite;
+  }
+
+  .input-field {
+    @apply mt-1.5 w-full rounded-xl border border-stoneLine bg-ivory px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-signal/15;
+  }
+}
+
+/* Custom subtle scrollbars for dark data panels */
+.data-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.data-scroll::-webkit-scrollbar-track {
+  background: #1d1d1b;
+}
+
+.data-scroll::-webkit-scrollbar-thumb {
+  background: #3d3c38;
+  border-radius: 999px;
+}
+
+.data-scroll::-webkit-scrollbar-thumb:hover {
+  background: #57554f;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #f4f1ea;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #cfc8ba;
+  border-radius: 999px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
