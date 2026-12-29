@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://vendor-details-backend-hfnc899zb-vmoniimano-6748s-projects.vercel.app/vendors';
+const BASE_URL = 'https://vendor-details-backend.vercel.app/vendors';
 
 export const API_ENDPOINTS = {
   list: 'GET /vendors/',
